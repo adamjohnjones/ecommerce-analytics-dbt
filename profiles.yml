@@ -1,0 +1,10 @@
+thc_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: thc-analytics
+      dataset: thc_dev
+      location: EU
+      threads: 4

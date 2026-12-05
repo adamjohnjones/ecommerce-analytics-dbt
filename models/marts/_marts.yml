@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One row per order for the reporting years (2025 and 2026).
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer who placed the order.
+        data_tests: [not_null]
+      - name: order_date
+        description: Date the order was placed.
+        data_tests: [not_null]
+      - name: net_sales
+        description: Net revenue of the order.
+      - name: qty_product
+        description: Total units of all products in the order.
+        data_tests: [not_null]
+
+  - name: fct_orders_segmented
+    description: One row per order in the analysis year (2026), with customer segment.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer who placed the order.
+      - name: order_date
+        description: Date the order was placed.
+      - name: net_sales
+        description: Net revenue of the order.
+      - name: qty_product
+        description: Total units of all products in the order.
+      - name: order_segmentation
+        description: >
+          New (no orders in the prior 12 months), Returning (1 to 3), VIP (4 or more).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['New', 'Returning', 'VIP']

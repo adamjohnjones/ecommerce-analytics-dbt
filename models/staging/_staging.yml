@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_raw__orders
+    description: Orders, one row per order.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer who placed the order.
+        data_tests: [not_null]
+      - name: order_date
+        description: Date the order was placed.
+        data_tests: [not_null]
+      - name: net_sales
+        description: Net revenue of the order.
+        data_tests: [not_null]
+
+  - name: stg_raw__sales
+    description: Order lines, one row per order and product.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, product_id]
+    columns:
+      - name: order_id
+        description: Order the line belongs to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_raw__orders')
+                field: order_id
+              config:
+                severity: warn  # one known order is missing from orders
+      - name: product_id
+        description: Product identifier.
+        data_tests: [not_null]
+      - name: customer_id
+        description: Customer who placed the order.
+      - name: order_date
+        description: Date the order was placed.
+      - name: net_sales
+        description: Net revenue of the line.
+      - name: quantity
+        description: Units of the product in the order.
+        data_tests: [not_null]

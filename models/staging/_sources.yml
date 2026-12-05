@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: thc_raw
+    description: Excel extracts loaded unchanged by load_raw.py
+    tables:
+      - name: orders
+        description: One row per order
+      - name: sales
+        description: One row per order and product

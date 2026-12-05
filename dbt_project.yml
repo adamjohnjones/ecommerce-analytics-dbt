@@ -1,0 +1,24 @@
+name: thc_analytics
+version: "1.0.0"
+profile: thc_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  thc_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  report_start_year: 2025
+  report_end_year: 2026
+  analysis_year: 2026
+
+  segment_lookback_months: 12
+  vip_min_prior_orders: 4
