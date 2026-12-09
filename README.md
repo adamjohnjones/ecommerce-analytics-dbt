@@ -53,6 +53,10 @@ Files are in `lookml/`: two views (`orders`, `order_segments`) and one model wit
 
 With about 17 months of history, yearly seasonality is not reliable; treat the forecast as indicative.
 
+## How I worked
+
+I built this with the help of Claude, which guided me through tools I hadn't used before: dbt, BigQuery and LookML. I ran every step myself, checked the results against the source data (for example, segment counts add up to the 2,573 orders in 2026), and I can walk through each decision in our review.
+
 ## How to run
 
 Requires Python 3.11, the Google Cloud CLI and a BigQuery project. The project ID is set in `profiles.yml` and `load_raw.py`. Data files are not included; place them in `data/THCAnalyticsInsights/`.
